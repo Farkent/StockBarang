@@ -9,7 +9,7 @@
  */
 mysqli_report(MYSQLI_REPORT_OFF); // biar error ditangani manual di bawah
 
-$db_host = getenv('MYSQLHOST')     ?: 'localhost';
+$db_host = getenv('MYSQLHOST')     ?: 'mysql.railway.internal';
 $db_port = (int)(getenv('MYSQLPORT') ?: 3306);
 $db_user = getenv('MYSQLUSER')     ?: 'root';
 $db_pass = getenv('MYSQLPASSWORD') !== false ? getenv('MYSQLPASSWORD') : '';
