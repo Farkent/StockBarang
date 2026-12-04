@@ -1,7 +1,9 @@
 FROM php:8.2-apache
 
 # Ekstensi PHP yang dipakai aplikasi (mysqli) + modul Apache
-RUN docker-php-ext-install mysqli \
+RUN a2dismod mpm_event mpm_worker \
+ && a2enmod mpm_prefork \
+ && docker-php-ext-install mysqli \
  && a2enmod headers
 
 # PHP config (mode production + batas upload sesuai aplikasi)
