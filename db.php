@@ -13,7 +13,7 @@ $db_host = getenv('MYSQLHOST')     ?: 'localhost';
 $db_port = (int)(getenv('MYSQLPORT') ?: 3306);
 $db_user = getenv('MYSQLUSER')     ?: 'root';
 $db_pass = getenv('MYSQLPASSWORD') !== false ? getenv('MYSQLPASSWORD') : '';
-$db_name = getenv('MYSQLDATABASE') ?: 'stockbarang';
+$db_name = getenv('MYSQLDATABASE') ?: 'railway';
 
 // Coba konek beberapa kali (MySQL di Railway kadang belum siap saat app start)
 $conn = false;
