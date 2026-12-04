@@ -11,22 +11,11 @@ require 'cek.php';
         <meta name="description" content="" />
         <meta name="author" content="" />
         <title>Barang Keluar</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
         <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
         <link href="css/styles.css" rel="stylesheet" />
+        <link href="css/theme.css" rel="stylesheet" />
         <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
-        <style>
-            .zoomable{
-                width: 100px;
-                height: 100px;
-                object-fit: cover;
-                border-radius: 6px;
-                border: 1px solid #ccc;
-            }
-            .zoomable:hover{
-                transform: scale(2.5);
-                transition: 0.3s ease;
-            }
-        </style>
     </head>
     <body class="sb-nav-fixed">
         <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
@@ -43,22 +32,23 @@ require 'cek.php';
                     <div class="sb-sidenav-menu">
                         <div class="nav">
                             <a class="nav-link" href="index.php">
-                                <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                                <div class="sb-nav-link-icon"><i class="fas fa-boxes-stacked"></i></div>
                                 Stock Barang
                             </a>
                             <a class="nav-link" href="masuk.php">
-                                <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                                <div class="sb-nav-link-icon"><i class="fas fa-arrow-down"></i></div>
                                 Barang Masuk
                             </a>
-                            <a class="nav-link" href="keluar.php">
-                                <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                            <a class="nav-link active" href="keluar.php">
+                                <div class="sb-nav-link-icon"><i class="fas fa-arrow-up"></i></div>
                                 Barang Keluar
                             </a>
                             <a class="nav-link" href="admin.php">
-                                <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                                <div class="sb-nav-link-icon"><i class="fas fa-user-shield"></i></div>
                                 Kelola Admin
                             </a>
                             <a class="nav-link" href="logout.php">
+                                <div class="sb-nav-link-icon"><i class="fas fa-sign-out-alt"></i></div>
                                 Logout
                             </a>
                         </div>
@@ -73,41 +63,37 @@ require 'cek.php';
         
                         <div class="card mb-4">
                             <div class="card-header">
-                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#myModal">
-                                Tambah Barang Keluar
-                            </button>
-                            <br>
-                            <div class="card mt-4">
-                                <div class="card-body">
-                                    <form method="post">
-                                        <div class="row g-3 align-items-end">
-                                            
-                                        <div class="row g-3 align-items-end">
-    
-                                        <div class="col-md-4">
-                                            <label class="form-label">Tanggal Mulai</label>
-                                            <input type="date" name="tgl_mulai" class="form-control">
-                                        </div>
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#myModal">
+                                    Tambah Barang Keluar
+                                </button>
+                                <div class="card filter-card mt-2">
+                                    <div class="card-body">
+                                        <form method="post">
+                                            <div class="row g-3 align-items-end">
+                                                <div class="col-md-4 col-sm-6">
+                                                    <label class="form-label">Tanggal Mulai</label>
+                                                    <input type="date" name="tgl_mulai" class="form-control">
+                                                </div>
 
-                                        <div class="col-md-4">
-                                            <label class="form-label">Tanggal Selesai</label>
-                                            <input type="date" name="tgl_selesai" class="form-control">
-                                        </div>
+                                                <div class="col-md-4 col-sm-6">
+                                                    <label class="form-label">Tanggal Selesai</label>
+                                                    <input type="date" name="tgl_selesai" class="form-control">
+                                                </div>
 
-                                        <div class="col-md-2">
-                                            <button type="submit" name="filter_tgl" class="btn btn-info w-100">
-                                                Filter
-                                            </button>
-                                        </div>
+                                                <div class="col-md-2 col-6">
+                                                    <button type="submit" name="filter_tgl" class="btn btn-info w-100">
+                                                        Filter
+                                                    </button>
+                                                </div>
 
-                                        <div class="col-md-2">
-                                            <button type="submit" name="reset" class="btn btn-secondary w-100">
-                                                Reset
-                                            </button>
-                                        </div>
-
+                                                <div class="col-md-2 col-6">
+                                                    <button type="submit" name="reset" class="btn btn-secondary w-100">
+                                                        Reset
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </form>
                                     </div>
-                                    </form>
                                 </div>
                             </div>
                             <div class="card-body">
@@ -150,18 +136,20 @@ require 'cek.php';
 
 
                                         <tr>
-                                            <td><?=$tanggal;?></td>
+                                            <td class="tabular-nums"><?=$tanggal;?></td>
                                             <td><?=$img;?></td>
-                                            <td><?=$namabarang;?></td>
-                                            <td><?=$qty;?></td>
-                                            <td><?=$penerima;?></td>
+                                            <td class="fw-medium"><?=$namabarang;?></td>
+                                            <td class="tabular-nums"><span class="status-badge status-badge--low-stock">-<?=$qty;?></span></td>
+                                            <td class="text-secondary"><?=$penerima;?></td>
                                             <td>
-                                                <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#edit<?=$idk;?>">
-                                                    Edit
-                                                </button>
-                                                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#delete<?=$idk;?>">
-                                                    Delete
-                                                </button>
+                                                <div class="d-flex flex-wrap gap-2">
+                                                    <button type="button" class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#edit<?=$idk;?>">
+                                                        Edit
+                                                    </button>
+                                                    <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#delete<?=$idk;?>">
+                                                        Delete
+                                                    </button>
+                                                </div>
                                             </td>
                                         </tr>
 

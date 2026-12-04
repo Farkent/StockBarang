@@ -23,4 +23,15 @@ window.addEventListener('DOMContentLoaded', event => {
         });
     }
 
+    // Close mobile sidebar drawer when clicking outside on the content backdrop
+    const sidenavContent = document.getElementById('layoutSidenav_content');
+    if (sidenavContent) {
+        sidenavContent.addEventListener('click', () => {
+            if (window.innerWidth < 992 && document.body.classList.contains('sb-sidenav-toggled')) {
+                document.body.classList.remove('sb-sidenav-toggled');
+                localStorage.setItem('sb|sidebar-toggle', 'false');
+            }
+        });
+    }
+
 });

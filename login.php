@@ -34,26 +34,21 @@ if(isset($_POST['login'])){
         <meta name="description" content="" />
         <meta name="author" content="" />
         <title>Login</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
         <link href="css/styles.css" rel="stylesheet" />
+        <link href="css/theme.css" rel="stylesheet" />
         <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
     </head>
-    <style>
-    .login-card {
-        backdrop-filter: blur(10px);
-        background: rgba(255,255,255,0.9);
-        border-radius: 15px;
-    }
-    </style>
-    <body style="background: linear-gradient(135deg, #4e73df, #1cc88a); height:100vh;">
+    <body class="login-page">
         <div id="layoutAuthentication">
             <div id="layoutAuthentication_content">
                 <main>
                     <div class="container">
                         <div class="row justify-content-center">
-                            <div class="col-lg-5">
-                                <h2 class="text-center text-white mb-4">ADHEM TEKNIK</h2>
-                                <div class="card login-card shadow-lg border-0 mt-5">
-                                    <div class="card-header"><h3 class="text-center font-weight-light my-4">Login</h3></div>
+                            <div class="col-lg-5 col-md-8">
+                                <h2 class="text-center login-brand mb-4">ADHEM TEKNIK</h2>
+                                <div class="card login-card border-0 mt-3">
+                                    <div class="card-header"><h3 class="text-center fw-bold my-2">Login</h3></div>
                                     <div class="card-body">
 
                                         <?php if(isset($error)) : ?>
