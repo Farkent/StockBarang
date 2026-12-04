@@ -33,7 +33,11 @@ if (isset($_POST['addnewbarang'])) {
         if (in_array($ekstensi, $allowed_extension)) {
             if ($ukuran < 15000000) {
 
-                move_uploaded_file($file_tmp, 'images/' . $image);
+                if (!move_uploaded_file($file_tmp, __DIR__ . '/images/' . $image)) {
+                    error_log('Failed to save uploaded stock image.');
+                    echo "<script>alert('Gambar gagal disimpan. Cek penyimpanan gambar di server.');window.location.href='index.php';</script>";
+                    exit;
+                }
 
                 $addtotable = mysqli_query($conn, 
                 "INSERT INTO stock (namabarang, deskripsi, stock, image) 
@@ -55,7 +59,78 @@ if (isset($_POST['addnewbarang'])) {
     }
 
     header('location:index.php');
+        } else {
+            echo "<script>alert('Barang sudah ada. Gunakan Edit untuk mengganti gambar.');window.location.href='index.php';</script>";
+            exit;
+        }
 }
+
+// Memperbarui data barang dan mengganti gambar bila ada file baru
+if (isset($_POST['updatebarang'])) {
+        $idb = (int)($_POST['idb'] ?? 0);
+        $namabarang = trim($_POST['namabarang'] ?? '');
+        $deskripsi = trim($_POST['deskripsi'] ?? '');
+        $upload = $_FILES['file'] ?? null;
+        $newImage = null;
+        $oldImage = '';
+
+        if ($idb < 1 || $namabarang === '' || $deskripsi === '') {
+            echo "<script>alert('Data barang tidak valid.');window.location.href='index.php';</script>";
+            exit;
+        }
+
+        if ($upload && $upload['error'] !== UPLOAD_ERR_NO_FILE) {
+            if ($upload['error'] !== UPLOAD_ERR_OK) {
+                echo "<script>alert('Upload gambar gagal. Coba pilih file lagi.');window.location.href='index.php';</script>";
+                exit;
+            }
+
+            $extension = strtolower(pathinfo($upload['name'], PATHINFO_EXTENSION));
+            if (!in_array($extension, array('png', 'jpg', 'jpeg'), true)) {
+                echo "<script>alert('File harus PNG, JPG, atau JPEG.');window.location.href='index.php';</script>";
+                exit;
+            }
+
+            if ($upload['size'] >= 15000000) {
+                echo "<script>alert('Ukuran gambar terlalu besar.');window.location.href='index.php';</script>";
+                exit;
+            }
+
+            $newImage = bin2hex(random_bytes(16)) . '.' . $extension;
+            if (!move_uploaded_file($upload['tmp_name'], __DIR__ . '/images/' . $newImage)) {
+                error_log('Failed to save updated stock image.');
+                echo "<script>alert('Gambar gagal disimpan. Cek penyimpanan gambar di server.');window.location.href='index.php';</script>";
+                exit;
+            }
+
+            $select = $conn->prepare('SELECT image FROM stock WHERE idbarang = ?');
+            $select->bind_param('i', $idb);
+            $select->execute();
+            $select->bind_result($oldImage);
+            $select->fetch();
+            $select->close();
+        }
+
+        if ($newImage !== null) {
+            $update = $conn->prepare('UPDATE stock SET namabarang = ?, deskripsi = ?, image = ? WHERE idbarang = ?');
+            $update->bind_param('sssi', $namabarang, $deskripsi, $newImage, $idb);
+        } else {
+            $update = $conn->prepare('UPDATE stock SET namabarang = ?, deskripsi = ? WHERE idbarang = ?');
+            $update->bind_param('ssi', $namabarang, $deskripsi, $idb);
+        }
+
+        $update->execute();
+        $update->close();
+
+        if ($newImage !== null && $oldImage !== '' && basename($oldImage) === $oldImage) {
+            $oldImagePath = __DIR__ . '/images/' . $oldImage;
+            if (is_file($oldImagePath) && !unlink($oldImagePath)) {
+                error_log('Failed to remove replaced stock image.');
+            }
+        }
+
+        header('Location: index.php');
+        exit;
 }
 
 // barangmasuk
