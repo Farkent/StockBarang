@@ -26,9 +26,9 @@ require 'cek.php';
         <!-- Navbar Brand-->
         <!-- Navbar Brand-->
         <a class="navbar-brand ps-3 d-flex align-items-center gap-2" href="index.php">
-            <img src="images/logo.jpeg" alt="Logo ADHEM TEKNIK" height="32"
+            <img src="images/logo.jpg" alt="Logo ADHEM TEKNIK" height="32"
                 class="d-inline-block align-text-top rounded-1">
-            <span class="fw-bold">ADHEM TEKNIK</span>
+            <span class="fw-bold"></span>
         </a>
         <!-- Sidebar Toggle-->
         <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i
