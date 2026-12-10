@@ -1,5 +1,5 @@
 images/*
 !images/.gitkeep
-!images/logo.png
+!images/logo.PNG
 *.zip
 .env
