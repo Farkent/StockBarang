@@ -4,14 +4,6 @@
    ========================================================================== */
 
 :root {
-    .navbar-brand img {
-        max-height: 34px;
-        width: auto;
-        object-fit: contain;
-    }
-}
-
-    {
     /* Surfaces */
     --bg-canvas: #f8fafc;
     --bg-surface: #ffffff;
@@ -119,6 +111,12 @@ h6,
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
+}
+
+.navbar-brand img {
+    max-height: 34px;
+    width: auto;
+    object-fit: contain;
 }
 
 .sb-topnav #sidebarToggle {
