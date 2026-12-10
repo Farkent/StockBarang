@@ -1,4 +1,4 @@
 images/*
-!images/.gitkeep
+!images/logo.png
 *.zip
 .env
