@@ -4,6 +4,14 @@
    ========================================================================== */
 
 :root {
+    .navbar-brand img {
+        max-height: 34px;
+        width: auto;
+        object-fit: contain;
+    }
+}
+
+    {
     /* Surfaces */
     --bg-canvas: #f8fafc;
     --bg-surface: #ffffff;
@@ -71,8 +79,18 @@ body {
     line-height: 1.55;
 }
 
-h1, h2, h3, h4, h5, h6,
-.h1, .h2, .h3, .h4, .h5, .h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
     color: var(--text-primary);
     font-weight: 700;
     letter-spacing: -0.02em;
@@ -228,7 +246,7 @@ h1, h2, h3, h4, h5, h6,
     padding: 1.5rem 0 2.5rem;
 }
 
-#layoutSidenav_content main > .container-fluid {
+#layoutSidenav_content main>.container-fluid {
     max-width: 1440px;
     padding-left: 1.75rem !important;
     padding-right: 1.75rem !important;
@@ -460,7 +478,7 @@ h1, h2, h3, h4, h5, h6,
     margin-bottom: 0;
 }
 
-.datatable-table > thead > tr > th {
+.datatable-table>thead>tr>th {
     background-color: var(--bg-subtle);
     color: var(--text-muted);
     font-size: 0.75rem;
@@ -475,7 +493,7 @@ h1, h2, h3, h4, h5, h6,
     white-space: nowrap;
 }
 
-.datatable-table > tbody > tr > td {
+.datatable-table>tbody>tr>td {
     padding: 0.95rem 1rem !important;
     border-left: none !important;
     border-right: none !important;
@@ -486,11 +504,11 @@ h1, h2, h3, h4, h5, h6,
     transition: background-color var(--transition-fast);
 }
 
-.datatable-table > tbody > tr:last-child > td {
+.datatable-table>tbody>tr:last-child>td {
     border-bottom: none !important;
 }
 
-.datatable-table > tbody > tr:hover > td {
+.datatable-table>tbody>tr:hover>td {
     background-color: var(--bg-hover);
 }
 
@@ -678,7 +696,7 @@ body.login-page #layoutAuthentication {
         padding: 1rem 0 2rem;
     }
 
-    #layoutSidenav_content main > .container-fluid {
+    #layoutSidenav_content main>.container-fluid {
         padding-left: 1rem !important;
         padding-right: 1rem !important;
     }
